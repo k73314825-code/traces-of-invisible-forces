@@ -55,7 +55,11 @@ class Particle {
 
   display() {
     noStroke();
-    fill(180, 210, 255);
+
+    let blue = map(this.mass, 1, 5, 150, 255);
+    let alpha = map(this.mass, 1, 5, 120, 255);
+
+    fill(blue, blue, 255, alpha);
     circle(this.pos.x, this.pos.y, this.mass * 4);
   }
 
