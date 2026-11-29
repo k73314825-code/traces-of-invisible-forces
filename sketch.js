@@ -1,6 +1,5 @@
 
 
-
 let particles = [];
 let gravity;
 
@@ -17,10 +16,10 @@ function draw() {
   background(20);
 
   for (let p of particles) {
-    // 마우스 방향으로 끌어당기는 힘
+    // 마우스에서 입자를 밀어내는 힘
     let force = p5.Vector.sub(
-      createVector(mouseX, mouseY),
-      p.pos
+      p.pos,
+      createVector(mouseX, mouseY)
     );
 
     force.setMag(0.05);
