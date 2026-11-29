@@ -10,13 +10,14 @@ function setup() {
   for (let i = 0; i < 35; i++) {
     particles.push(new Particle());
   }
+
+  background(20);
 }
 
 function draw() {
-  background(20);
+  background(20, 25);
 
   for (let p of particles) {
-    // 마우스에서 입자를 밀어내는 힘
     let force = p5.Vector.sub(
       p.pos,
       createVector(mouseX, mouseY)
@@ -26,7 +27,6 @@ function draw() {
 
     p.applyForce(force);
     p.applyForce(gravity);
-
     p.update();
     p.display();
     p.checkEdges();
@@ -38,7 +38,6 @@ class Particle {
     this.pos = createVector(random(width), random(height));
     this.vel = p5.Vector.random2D();
     this.vel.mult(random(0.5, 2));
-
     this.mass = random(1, 5);
     this.acc = createVector(0, 0);
   }
@@ -61,12 +60,7 @@ class Particle {
   }
 
   checkEdges() {
-    if (this.pos.x < 0 || this.pos.x > width) {
-      this.vel.x *= -1;
-    }
-
-    if (this.pos.y < 0 || this.pos.y > height) {
-      this.vel.y *= -1;
-    }
+    if (this.pos.x < 0 || this.pos.x > width) this.vel.x *= -1;
+    if (this.pos.y < 0 || this.pos.y > height) this.vel.y *= -1;
   }
 }
